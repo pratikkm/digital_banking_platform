@@ -1,0 +1,43 @@
+server:
+  port: 7077
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: account-service
+          uri: lb://ACCOUNT
+          predicates:
+            - Path=/api/account/**
+          filters:
+            - StripPrefix=1
+        - id: audit-service
+          uri: lb://AUDIT
+          predicates:
+            - Path=/api/audit/**
+          filters:
+            - StripPrefix=1
+        - id: kyc-service
+          uri: lb://KYC
+          predicates:
+            - Path=/api/kyc/**
+          filters:
+            - StripPrefix=1
+        - id: transactions-service
+          uri: lb://TRANSACTIONS
+          predicates:
+            - Path=/api/transaction/**
+          filters:
+            - StripPrefix=1
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:7878/eureka/
+
+logging:
+  level:
+    org.springframework.cloud.gateway: TRACE
+    org.springframework.http.server.reactive: DEBUG
+    reactor.netty: DEBUG

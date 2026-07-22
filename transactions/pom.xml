@@ -8,4 +8,11 @@
     </parent>
     <artifactId>transactions</artifactId>
     <name>transactions</name>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+            <version>5.0.2</version>
+        </dependency>
+    </dependencies>
 </project>
